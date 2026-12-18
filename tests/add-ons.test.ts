@@ -11,6 +11,7 @@ const OG_PLAYMAT = 125217
 const SPACE_CAT_HOODIE = 125234
 const RACOON_HOODIE = 125245
 const BOBER_HOODIE = 129735
+const T_SHIRTS: readonly number[] = [132373, 132374, 132375]
 const EVOLVED_VOID_SEEDERS = 125545
 const ZENITH_OF_RUIN = 125546
 const SANGREVORES = 125249
@@ -88,6 +89,28 @@ describe('add-ons and the games they belong to', () => {
     for (const hoodie of [SPACE_CAT_HOODIE, RACOON_HOODIE, BOBER_HOODIE]) {
       expect(noGame.has(hoodie)).toBe(true)
     }
+  })
+
+  // Added to the Merchandise with the pledge manager, in campaign Update #30.
+  test('Legacy’s three T-shirts share the hoodies’ switch, at €16 each and in no pledge', () => {
+    const shirts = describeExtra(
+      preferencesWith({ lines: ['legacy'], extras: ['hoodie'] }),
+      'hoodie',
+    ).items.filter((item) => T_SHIRTS.includes(item.id))
+    expect(shirts.map((item) => item.id)).toEqual([...T_SHIRTS])
+    for (const shirt of shirts) {
+      expect(shirt.price).toBe(1600)
+      expect(shirt.soldIn).toBeNull()
+    }
+
+    const quote = buildQuote(
+      preferencesWith({
+        lines: ['legacy'],
+        extras: ['hoodie'],
+        overrides: { [BOBER_HOODIE]: false },
+      }),
+    )
+    expect(quote.lines.map((line) => line.product.id)).toEqual([120364, ...T_SHIRTS])
   })
 })
 

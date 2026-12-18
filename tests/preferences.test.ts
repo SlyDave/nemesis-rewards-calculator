@@ -46,8 +46,9 @@ describe('what is wanted', () => {
 describe('counting what a switch stands for', () => {
   test('counts across the included games', () => {
     expect(describeExtra(preferencesWith({ lines: ['legacy'] }), 'playmat').size).toBe(1)
-    // A hoodie for each game: Space Cat, Space Racoon, Space Platypus and Space Bober.
-    expect(describeExtra(preferencesWith({ lines: ALL_LINES }), 'hoodie').size).toBe(4)
+    // A hoodie for each game — Space Cat, Space Racoon, Space Platypus and Space Bober — and
+    // Legacy's three T-shirts of campaign Update #30.
+    expect(describeExtra(preferencesWith({ lines: ALL_LINES }), 'hoodie').size).toBe(7)
     expect(describeExtra(preferencesWith({ lines: ALL_LINES }), 'playmat').size).toBe(4)
   })
 })

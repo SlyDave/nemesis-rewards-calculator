@@ -139,8 +139,8 @@ const rateNote = computed<string | null>(() => {
             class="mt-0.5 size-3.5 shrink-0"
           />
           <span
-            >Plus shipping for {{ plural(quote.unpricedShipping.length, 'add-on') }}, which Awaken
-            Realms will only price in the pledge manager.</span
+            >Plus shipping for {{ plural(quote.unpricedShipping.length, 'add-on') }}, which the
+            pledge manager works out at checkout.</span
           >
         </div>
 

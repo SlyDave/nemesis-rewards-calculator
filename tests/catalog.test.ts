@@ -1,7 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
 import { buyableProducts, catalog, findProduct, leavesOf } from '../app/domain/catalog'
-import { PROVIDES, REQUIREMENTS, findRequirement, providedBy } from '../app/domain/classification'
+import {
+  LEGACY_FIRST_WAVE,
+  LEGACY_SECOND_WAVE,
+  PROVIDES,
+  REQUIREMENTS,
+  findRequirement,
+  lineOf,
+  providedBy,
+} from '../app/domain/classification'
 import { UNPRICED_PLEDGES, hasShippingTier } from '../app/domain/shipping'
 
 describe('the catalogue', () => {
@@ -59,6 +67,16 @@ describe('the classification', () => {
     for (const id of ids) {
       expect(findProduct(id), String(id)).toBeDefined()
     }
+  })
+
+  // Campaign Update #30 lists every Legacy item under one of the two waves.
+  test('puts every Legacy item in exactly one of the two shipments', () => {
+    const legacy = leaves.filter((leaf) => lineOf(leaf.id) === 'legacy')
+    const unplaced = legacy
+      .filter((leaf) => LEGACY_FIRST_WAVE.has(leaf.id) === LEGACY_SECOND_WAVE.has(leaf.id))
+      .map((leaf) => `${String(leaf.id)} ${leaf.name}`)
+    expect(unplaced).toEqual([])
+    expect(LEGACY_FIRST_WAVE.size + LEGACY_SECOND_WAVE.size).toBe(legacy.length)
   })
 
   test('lists no requirement twice', () => {

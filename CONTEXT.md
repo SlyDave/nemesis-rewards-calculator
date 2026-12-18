@@ -9,15 +9,17 @@ It is a companion to three shorter files: [README.md](README.md) is the develope
 changed and when. Where they overlap, this file has the
 reasoning and they have the summary.
 
-State described: 5 November 2026, after the campaign closed. The Endgame's ten-minute countdown
-ran out at 07:49 UTC; 34,789 backers raised €13,229,316.31, and the Endgame itself lasted 8
-days, 12 hours and 49 minutes from the main campaign's 19:00 UTC close on 27 October. Updates
-#21 to #29 unlocked its 174 free Infinity Mode cards, the last it would. Update #28 marked the
-record with the Alternative Intruder Queen Deck. Update #19 added a €10 million stretch goal
-and revealed the Xyrian Collector, an optional Endgame add-on; Update #20 put it on sale as the
+State described: 18 December 2026, two days after the pledge manager opened. The campaign
+closed on 5 November, when the Endgame's ten-minute countdown ran out at 07:49 UTC; 34,789
+backers raised €13,229,316.31, and the Endgame itself lasted 8 days, 12 hours and 49 minutes
+from the main campaign's 19:00 UTC close on 27 October. Updates #21 to #29 unlocked its 174 free
+Infinity Mode cards, the last it would. Update #30, of 17 December, announced the pledge
+manager and late pledges, added three T-shirts, listed which Legacy items ship in which wave,
+and raised pledge shipping by a euro or few. Update #19 added a €10 million stretch goal and
+revealed the Xyrian Collector, an optional Endgame add-on; Update #20 put it on sale as the
 Endgame began. Update #16 made the Legacy Big Box a separate add-on. Since 29 October the site
 counts visits with Cloudflare Web Analytics (section 11). Everything below is built and tested,
-but the 5 November work is not pushed unless the git history says otherwise.
+but the 18 December work is not pushed unless the git history says otherwise.
 
 ## 1. Snapshot
 
@@ -30,9 +32,9 @@ but the 5 November work is not pushed unless the git history says otherwise.
 | Stack            | Nuxt 4.5 + Nuxt UI 4 (Tailwind 4), TypeScript, Bun; pre-rendered, no server                |
 | Analytics        | Cloudflare Web Analytics: no cookies, nothing in the browser, built site only (section 11) |
 | Campaign         | <https://gamefound.com/en/projects/awaken-realms/nemesis-legacy/rewards>                   |
-| Catalogue        | Captured 5 November 2026, 10:02 UTC, after the campaign closed at 07:49 UTC                |
-| Catalogue size   | 111 products: 19 pledges (sets), 80 sold singly, 12 parts sold only inside pledges         |
-| Classified items | 87 requirements in `app/domain/classification.ts`                                          |
+| Catalogue        | Captured 18 December 2026, 10:04 UTC, with the pledge manager open                         |
+| Catalogue size   | 114 products: 19 pledges (sets), 83 sold singly, 12 parts sold only inside pledges         |
+| Classified items | 90 requirements in `app/domain/classification.ts`                                          |
 | Tests            | 190, all passing (`bun test`)                                                              |
 
 ## 2. The brief
@@ -148,6 +150,11 @@ called `nemesis-rewards-calculator`:
 51. Highlight the ended banner more: a colour that complements the selected style, and a glow
     on its frame like the Total to pay text; then try matching the selected style instead, with
     the glow to make it stand out (section 8.2).
+52. "New update has dropped": check the updates, process any missing ones, and make any updates
+    required, on the latest copy of the repository. Update #30 was the one (sections 6, 7.1, 7.6
+    and 8.2).
+53. Of the options offered for Update #30's T-shirts, put them under the Hoodies switch, renamed
+    "Hoodies & T-shirts" (section 7.1).
 
 ### Where each decision came from
 
@@ -201,7 +208,7 @@ These were set by the owner during the work, and still hold.
 | Edition                | Standard (standees) or Special (miniatures). Applies to Legacy only                                     |
 | Finish                 | Plain, Sundrop or Painted miniatures; a surcharge per item that offers it                               |
 | Split / Single         | Shipping in two waves, or everything at once in the second                                              |
-| Wave                   | A shipping date: the first is Q4 2027, the second Q3 2028                                               |
+| Wave                   | A shipping date: in English the first is Q4 2027, the second Q3 2028; Q2 and Q4 2028 in other languages |
 | Region                 | A row of the campaign's shipping table (`RegionId`)                                                     |
 | Destination            | A country or catch-all the visitor delivers to; it maps to a region and a tax                           |
 | Preferences            | Everything the visitor has chosen (`Preferences`)                                                       |
@@ -329,7 +336,8 @@ building, or build with `--force` to fetch every image again.
 An agent driving a browser pane can run the same capture without the download, by keeping the
 result on the page and reading it back. In a pane that is not on screen Gamefound's page never
 mounts and `innerText` is empty, but `window.__INITIAL_STATE__` and the page's endpoints still
-answer, and an update's text is in the props of its `ProjectUpdateContent` script.
+answer, and an update's text is in the props of its `ProjectUpdateContent` script — since
+December 2026 `App.Views.UpdateView`, and the FAQ's `App.Views.FaqView`.
 
 What the 8 October capture changed, against the 6 October one: product 125545 was renamed from
 "Secret Add-on" to "Evolved Void Seeders", with a new description and picture, and it swapped
@@ -628,6 +636,53 @@ and 49 minutes. The site reports those figures on a banner below the style and c
 (`CampaignEndedBanner`, section 8.2), with a link to the campaign page. The banner follows the
 selected style, with a glow on its frame like the total.
 
+What the capture of 18 December changed, taken at 10:04 UTC with the pledge manager open,
+after campaign Update #30: three products were added, and nothing else but the places in
+Gamefound's listing they pushed along and Gamefound's own exchange rates. No existing
+product's price, bundle, main picture, category, option or finish changed, and each of the 245
+items inside the 19 pledges has the same options as it has on its own.
+
+| Id     | Product                             | Price | Sold                      |
+| ------ | ----------------------------------- | ----- | ------------------------- |
+| 132373 | Nemesis Legacy T-shirt (version #1) | 16    | By itself, in Merchandise |
+| 132374 | Nemesis Legacy T-shirt (version #2) | 16    | By itself, in Merchandise |
+| 132375 | Nemesis Legacy T-shirt (version #3) | 16    | By itself, in Merchandise |
+
+Each has a size, XS to XXXL, at no difference in price. They are first among the Merchandise,
+ahead of the hoodies. Gamefound's page went to phase 40, open for orders again, at 12:05 UTC on
+16 December (`projectPhaseChangedAt`, `isOpenForOrders` true). The campaign's own figures are
+as they were at close, 34,789 backers and €13,229,316.31; beside them the page now counts
+35,451 backers and €13,829,201.46 in all, with the pledge manager. The updates list ends at
+#30.
+
+Update #30, published 17 December at 20:31 UTC, is the first after the campaign:
+
+- **The pledge manager is open, and late pledges with it**, for the same rewards as the
+  campaign's backers. It stays open "for a few months". A pledge can be raised there but only
+  lowered through Awaken Realms' support. Courier or economic shipping is fixed per country.
+- **Three T-shirts**, designed for Awaken Realms' staff at SPIEL Essen 2026, in the Merchandise
+  at €16 each (the table above). The site has them under Hoodies & T-shirts (section 7.1).
+- **Which Legacy items ship in which wave**, item by item, in a graphic
+  (`richtext/d8adaadf-8bc5-4abc-89cf-a81366930383.png`). More of Legacy is in the first than
+  the site had assumed (section 7.6). A timeline graphic gives the English edition's waves as
+  Q4 2027 and Q3 2028, as before, and the other languages' as Q2 2028 and Q4 2028; the site
+  said "6–7 months later" for those, and now gives the quarters. A help sheet repeats that
+  only the older games are a single shipment, and that the Vengeance Pledge with BIG BOX is
+  single shipping only.
+- **Pledge shipping has gone up**: "approximately 1–2 EUR for the basic pledge levels and up to
+  over 4 EUR for the largest pledges", after the euro fell about 2.5% against the dollar. No
+  new table was published (below).
+- Development news (Rob Daviau and Jaime Barriga's first complete Core Box campaign, now in
+  playtesting; miniatures for production from January; Retaliation Big Box tray samples), a
+  browser demo of the first scenario on Gamefound Play in January 2027, and a holiday break
+  from 23 December to 10 January. None of it touches what is sold or what it costs.
+
+The project story now opens with a "Late pledge is available now!" banner. The shipping-table
+image is still the 21 October file, and the graphic stating the Legacy MSRPs is still
+`richtext/23dfefcf-df11-4842-ba39-c647b6cca694.png`, with the same €199 and €99 (section 7.11).
+The FAQ has not changed: 27 entries, the most recently edited on 13 October. Its 6 October
+entry on what ships in each wave is the older account that Update #30 replaces.
+
 How an update is checked, as these were: read its text and look at its graphics; capture
 again and compare; see that the shipping table's file name has not changed (below) and that
 the graphic stating the MSRPs still reads the same (section 7.11); and read the FAQ, whose
@@ -641,6 +696,12 @@ item's own.
 The campaign publishes its shipping table as an image, so `app/domain/shipping.ts` is typed out
 by hand from it. It prices pledges only. The same image says add-on shipping "will be calculated
 in pledge manager", so an add-on has no shipping price and none is invented.
+
+Update #30 says the pledge manager charges a little more for pledges than the table, about
+€1–2 for the basic pledges and up to over €4 for the largest, and publishes no new figures.
+The table is kept as typed, and the quote says so wherever it counts pledge shipping
+(`QuoteNotes`). The pledge manager works out every order's shipping at checkout, add-ons
+included, but only for a signed-in backer with an address, so the site still cannot read it.
 
 Update #16 is more specific about the standalone Legacy Big Box without giving a number:
 shipping it will be high, less than shipping a Standard or Special Edition pledge but more than
@@ -781,6 +842,10 @@ as not priced, never both, and nothing else has either.
   the Alternative Character Sculpts under Alternative Sculpts; the Space Bober under Plushes and
   Hoodies; the Legacy Big Box under BIG BOX(es). So each of those switches, with Legacy on, now
   reaches Legacy's own instead of every game's.
+- **[owner]** Update #30's three T-shirts are Legacy's, under the Hoodies switch, renamed
+  **Hoodies & T-shirts** (tag `hoodie`, unchanged, so share codes are too). Of the options
+  offered — that, "Clothing", or a switch of their own — it keeps sixteen switches, an even
+  number. With Legacy on, the switch reaches the Space Bober Hoodie and the three shirts.
 - **[owner]** The Metal Malfunction Markers, which replace the Core Box's plastic ones, have a
   switch of their own, **Metal Markers** (tag `markers`), shown after Acrylic Packs. The owner's
   reason: it makes sixteen switches, an even number of cards. It was briefly under Acrylic
@@ -936,24 +1001,40 @@ All sums are in euro cents.
 
 - **Shipping modes**: only the Legacy pledges and the four-game bundle are cheaper sent at
   once. The older games ship once either way, at one price.
-- **[owner] Split shipping is only offered where there is something to split.** By the
-  campaign's FAQ and shipping graphic, the first shipment is everything from the older games
-  and the Legacy Core Box; the second is the rest of Legacy. An order can be split only if it
-  has something in each (`Quote.canSplit`). So it is offered for any Legacy pledge, and for
-  an older game with a Legacy add-on; not for the older games alone, which all go in the
-  first; nor for Legacy add-ons alone, which all go in the second; nor for an empty order.
+- **[owner] Split shipping is only offered where there is something to split.** The first
+  shipment is everything from the older games and the Legacy items campaign Update #30 lists
+  for it: the Core Box, Infinity Mode, the Recharge Packs, the Crew Logs, SAM, the Xyrian
+  Collector, the Terrain Pack, the Core Box's Acrylic Pack, the Playmats, both Sleeves sets and
+  the Metal Markers. The second is the rest of Legacy: the stretch goals, Zenith of Ruin and its
+  Recharge Pack, the Evolved Void Seeders, the other two Acrylic Packs, the Artbook, the
+  sculpts, the New Cats and New Kings, the Big Box, and the Space Bober and T-shirt
+  merchandise (`LEGACY_FIRST_WAVE`, `LEGACY_SECOND_WAVE` in `classification.ts`; a test holds
+  that every Legacy item is in exactly one). Until Update #30 the site had only the Core Box in
+  the first, from the campaign's FAQ. An order can be split only if it has something in each
+  (`Quote.canSplit`). So it is offered for any Legacy pledge, for an older game with a
+  second-wave Legacy add-on, and for Legacy add-ons of both waves; not for the older games
+  alone, nor for Legacy add-ons all of one wave, nor for an empty order.
 - **[reading]** Where it is not offered, the option is shown faded and cannot be chosen, the
   order is priced and described as single shipping, and a line beneath says why.
   `Preferences.shipping` is left as it was — the share code too — so the choice applies again
   as soon as the order has two parts. Nothing costs more or less for it: the pledges that
   cannot be split have one shipping price either way.
-- **Waves**: without Legacy, everything is in the first wave. With Legacy and Single, everything
-  waits for the second. With Legacy and Split, the older games and the Legacy core box come
-  first, and the Legacy stretch goals and add-ons follow. Where the order has Legacy add-ons
-  but no Legacy pledge — Evolved Void Seeders for Retaliation, say — the wording leaves the
-  core box out: the older games first, the Legacy add-ons second.
+- **Waves**: with nothing of the second wave, everything is in the first. With Single, or with
+  nothing of the first wave, everything waits for the second. With Split, the wording names
+  what is in each: the older games, the Legacy Core Box and the first-wave Legacy add-ons
+  first; the Legacy stretch goals and the second-wave add-ons after ("some of the Legacy
+  add-ons" and "the other Legacy add-ons" where there are both). A pledge's own Infinity Mode
+  and Recharge Packs go with its Core Box and are not called add-ons; the same items bought by
+  themselves are (`describeWaves`, `shipping.ts`).
+- **The other languages**: the same line says when an order would arrive in a language other
+  than English, by Update #30's timeline: Q2 2028 for the first wave and Q4 2028 for the second
+  (`describeOtherLanguages`).
+- **[reading] Pledge shipping has gone up**: wherever pledge shipping is counted, "Good to know"
+  says the figures are the campaign's table and that Update #30 puts the pledge manager's a
+  little higher (section 6).
 - **Unpriced shipping**: add-ons in the cart, a gift among them, are counted and flagged: "Plus
-  shipping for N add-ons, which Awaken Realms will only price in the pledge manager."
+  shipping for N add-ons, which the pledge manager works out at checkout." Until the pledge
+  manager opened it said Awaken Realms "will only price" them there.
 - **Unpriced pledges**: a pledge the shipping table does not price (`Quote.unpricedPledges`)
   is still a pledge — `CartLine.isPledge` is whether it holds a game's core, not whether it
   has a shipping price — and is flagged apart from the add-ons. Its shipping is counted at
@@ -1060,7 +1141,8 @@ within a category, alphabetically.
 
 - A product is listed under the first of those games it holds anything of, so the four-game
   bundle heads the list under Legacy.
-- **[reading]** "Everything else" is merchandise bought on its own: hoodies and plushes.
+- **[reading]** "Everything else" is merchandise bought on its own: hoodies, T-shirts and
+  plushes.
 - Within a game: the pledge first, then add-ons in the order of the extras switches, then by
   name.
 - The numbers beside the lines count the things to add. A gift is one of them (section 7.4).
@@ -1099,7 +1181,7 @@ That is four figures for some eighty items, so the rest needed a rule. **[readin
 3. **[owner] Otherwise an assumption: this campaign's own list price plus 50%**
    (`ASSUMED_UPLIFT`). That is everything new with Legacy except its two stated figures, and
    the few older items no earlier campaign sold: the BIG BOXes, the Premium Synthetic Cards,
-   Retaliation's promo cards. Thirty-two items in all, with those of Update #15. Each says in
+   Retaliation's promo cards. Thirty-five items in all, with those of Updates #15 and #30. Each says in
    the breakdown that it is assumed, and from what price. The free second Recharge Pack takes
    the first one's figure (`copyOf`), and says so, rather than half as much again as nothing.
 4. **Two core boxes were only ever priced together with their stretch goals** (OG's "Core Box
@@ -1165,7 +1247,7 @@ The header (`AppHeader`) has the logo with the "What's New?" button across from 
 (`WhatsNew`, section 8.6), then the Style and Currency choices, Reset, and a Donate link that
 takes whatever of the row is left. Below that row is a banner that the campaign has ended
 (`CampaignEndedBanner`), lined up with Donate and the answer column’s right edge. The footer says when the
-prices were read, that the campaign has ended, that the tool is unofficial, that visits are
+prices were read, that the campaign has ended and its pledge manager is open, that the tool is unofficial, that visits are
 counted with Cloudflare Web Analytics (section 11), and links to the source.
 
 ### 8.2 Decisions
@@ -1174,7 +1256,7 @@ counted with Cloudflare Web Analytics (section 11), and links to the source.
 - Labels as shipped — games: Nemesis Legacy, Nemesis Retaliation, Nemesis Lockdown, Nemesis OG.
   Extras, in order: Expansions, Acrylic Packs, Metal Markers, Playmat(s), Artbook(s), Synthetic
   Cards, Sleeves, Terrain Pack(s), Untold Stories, Promo Cards, BIG BOX(es), Alternative Sculpts,
-  Cats, Hoodies, Dice Tray, Plushes.
+  Cats, Hoodies & T-shirts, Dice Tray, Plushes.
 - **[owner]** Extras cards are all the same height, with the icon, the arrow and the switch
   aligned along the top. Every label fits one line at normal widths; a container query keeps
   room for a second line only in a card too narrow for the longest label.
@@ -1206,6 +1288,9 @@ counted with Cloudflare Web Analytics (section 11), and links to the source.
   New, and Your best order — the same reserved scrollbar as those rows. **[owner]** It follows
   the selected style, with a glow on the frame like the total (`hud-banner`). The figures are
   Gamefound's at the first capture after close (`campaign.ts`).
+- **[reading]** Since Update #30 the banner also says when the pledge manager opened, and that
+  late pledges came with it, for the same rewards (`PLEDGE_MANAGER_OPENED_AT`, the day
+  Gamefound's page changed phase, 16 December 2026).
 
 ### 8.3 Wording the owner dictated
 
@@ -1453,8 +1538,9 @@ Nothing requested is outstanding. These were raised and left with the owner:
    is; strangers can only open pull requests.
 7. **The author's name and email are public** in the commit history, as with any public
    repository.
-8. **The prices are a snapshot of the closed campaign**, captured at 10:02 UTC on 5 November 2026. Gamefound is no longer taking orders. Capture again (section 6) if it restates a
-   product, and when the pledge manager publishes add-on shipping, which the site does not have.
+8. **The prices are a snapshot**, captured at 10:04 UTC on 18 December 2026, two days after the
+   pledge manager opened to late pledges. Capture again (section 6) after each update, and
+   whenever the pledge manager adds or restates a product.
 9. **The Vengeance pledge with BIG BOX has no shipping price** (section 6); the reissued table
    prices the other two new pledges. Watch the table's file name and the FAQ for one; until
    then the site counts the least it can be, the Vengeance pledge's, and says so.
@@ -1470,6 +1556,10 @@ Nothing requested is outstanding. These were raised and left with the owner:
     Retaliation falls by €13 or €59.
 13. **Inflation goes stale too.** It runs to Q2 2026. Statistics Poland publishes Q3 in late
     October 2026: add the line to `inflation.ts`.
+14. **Pledge shipping is the campaign's table, which the pledge manager has since raised** by
+    about €1–2 for the basic pledges and over €4 for the largest (section 6). Only the totals'
+    range is published. If Awaken Realms publish a new table, type it out again and drop the
+    note in `QuoteNotes`.
 
 ## 14. Reference results
 
@@ -1477,25 +1567,25 @@ From the catalogue as captured, delivering to the UK with Split shipping and VAT
 stated. Use them to check that a rebuild or a refactor still agrees. They change when the
 catalogue is captured again.
 
-| Choices                                     | Code            | Cart                                                                              | Rewards | Shipping | Total   |
-| ------------------------------------------- | --------------- | --------------------------------------------------------------------------------- | ------- | -------- | ------- |
-| Defaults: Legacy, Special                   | `13-GB-EUR-`    | Legacy Core Pledge (Special)                                                      | 129.00  | 39.00    | 201.60  |
-| Legacy, Standard                            | `10-GB-EUR-`    | Legacy Core Pledge (Standard)                                                     | 89.00   | 39.00    | 153.60  |
-| Defaults, Single shipping                   | `19-GB-EUR-`    | Legacy Core Pledge (Special)                                                      | 129.00  | 27.00    | 187.20  |
-| Defaults, Painted                           | `15-GB-EUR-`    | Legacy Core Pledge (Special), plus 124.00 finish                                  | 129.00  | 39.00    | 350.40  |
-| All four games, either edition              | `af-GB-EUR-`    | 4 x Core Pledge                                                                   | 419.00  | 97.00    | 619.20  |
-| Legacy and the Dice Tray                    | `1vfaf-GB-EUR-` | Legacy Core Pledge, Nemesis Dice Tray                                             | 139.00  | 39.00    | 213.60  |
-| No game, the Dice Tray                      | `1vf9r-GB-EUR-` | Nemesis Dice Tray                                                                 | 10.00   | 0.00     | 12.00   |
-| Legacy, returning backer                    | `7hp2f-GB-EUR-` | Legacy Core Pledge, SAM (free)                                                    | 129.00  | 39.00    | 201.60  |
-| Legacy and OG, Alternative Sculpts          | `8fl3-GB-EUR-`  | Two core pledges, Legacy's two sculpt packs, Alien Kings; no Classic Crew         | 317.00  | 63.00    | 456.00  |
-| All four games, Alternative Sculpts         | `8fp3-GB-EUR-`  | 4 x Core Pledge and six sculpt add-ons; no Classic Crew                           | 541.00  | 97.00    | 765.60  |
-| All four games, every extra                 | `mh33r-GB-EUR-` | ULTIMATE, SAM, Xyrian Collector, four Big Boxes, Retaliation Synthetic Cards      | 1682.00 | 165.00   | 2216.40 |
-| Legacy, BIG BOX(es)                         | `47qf-GB-EUR-`  | Legacy Core Pledge, Big Box Nemesis Legacy                                        | 218.00  | 39.00    | 308.40  |
-| All four games, every extra but BIG BOX(es) | `mcvef-GB-EUR-` | The ULTIMATE Pledge, SAM, Xyrian Collector, Retaliation's Premium Synthetic Cards | 1386.00 | 165.00   | 1861.20 |
-| Retaliation, Expansions                     | `cf-GB-EUR-`    | Retaliation pledge, its three expansions, Evolved Void Seeders                    | 212.00  | 24.00    | 283.20  |
-| Lockdown, Expansions                        | `dr-GB-EUR-`    | Lockdown pledge, Aftermath, Void Seeders, Carnomorphs, Medic                      | 217.00  | 24.00    | 289.20  |
-| Lockdown, Terrain Pack(s)                   | `j1r-GB-EUR-`   | Lockdown pledge, Nemesis Constructs Pack                                          | 145.00  | 24.00    | 202.80  |
-| Legacy, Metal Markers                       | `eze3r-GB-EUR-` | Legacy Core Pledge, Metal Malfunction Markers                                     | 134.00  | 39.00    | 207.60  |
+| Choices                                     | Code            | Cart                                                                             | Rewards | Shipping | Total   |
+| ------------------------------------------- | --------------- | -------------------------------------------------------------------------------- | ------- | -------- | ------- |
+| Defaults: Legacy, Special                   | `13-GB-EUR-`    | Legacy Core Pledge (Special)                                                     | 129.00  | 39.00    | 201.60  |
+| Legacy, Standard                            | `10-GB-EUR-`    | Legacy Core Pledge (Standard)                                                    | 89.00   | 39.00    | 153.60  |
+| Defaults, Single shipping                   | `19-GB-EUR-`    | Legacy Core Pledge (Special)                                                     | 129.00  | 27.00    | 187.20  |
+| Defaults, Painted                           | `15-GB-EUR-`    | Legacy Core Pledge (Special), plus 124.00 finish                                 | 129.00  | 39.00    | 350.40  |
+| All four games, either edition              | `af-GB-EUR-`    | 4 x Core Pledge                                                                  | 419.00  | 97.00    | 619.20  |
+| Legacy and the Dice Tray                    | `1vfaf-GB-EUR-` | Legacy Core Pledge, Nemesis Dice Tray                                            | 139.00  | 39.00    | 213.60  |
+| No game, the Dice Tray                      | `1vf9r-GB-EUR-` | Nemesis Dice Tray                                                                | 10.00   | 0.00     | 12.00   |
+| Legacy, returning backer                    | `7hp2f-GB-EUR-` | Legacy Core Pledge, SAM (free)                                                   | 129.00  | 39.00    | 201.60  |
+| Legacy and OG, Alternative Sculpts          | `8fl3-GB-EUR-`  | Two core pledges, Legacy's two sculpt packs, Alien Kings; no Classic Crew        | 317.00  | 63.00    | 456.00  |
+| All four games, Alternative Sculpts         | `8fp3-GB-EUR-`  | 4 x Core Pledge and six sculpt add-ons; no Classic Crew                          | 541.00  | 97.00    | 765.60  |
+| All four games, every extra                 | `mh33r-GB-EUR-` | ULTIMATE, SAM, Xyrian Collector, four Big Boxes, Synthetic Cards, three T-shirts | 1730.00 | 165.00   | 2274.00 |
+| Legacy, BIG BOX(es)                         | `47qf-GB-EUR-`  | Legacy Core Pledge, Big Box Nemesis Legacy                                       | 218.00  | 39.00    | 308.40  |
+| All four games, every extra but BIG BOX(es) | `mcvef-GB-EUR-` | ULTIMATE, SAM, Xyrian Collector, Retaliation's Synthetic Cards, three T-shirts   | 1434.00 | 165.00   | 1918.80 |
+| Retaliation, Expansions                     | `cf-GB-EUR-`    | Retaliation pledge, its three expansions, Evolved Void Seeders                   | 212.00  | 24.00    | 283.20  |
+| Lockdown, Expansions                        | `dr-GB-EUR-`    | Lockdown pledge, Aftermath, Void Seeders, Carnomorphs, Medic                     | 217.00  | 24.00    | 289.20  |
+| Lockdown, Terrain Pack(s)                   | `j1r-GB-EUR-`   | Lockdown pledge, Nemesis Constructs Pack                                         | 145.00  | 24.00    | 202.80  |
+| Legacy, Metal Markers                       | `eze3r-GB-EUR-` | Legacy Core Pledge, Metal Malfunction Markers                                    | 134.00  | 39.00    | 207.60  |
 
 The standalone Legacy Big Box's add-on shipping remains unpriced in the two rows that contain
 it (section 6).

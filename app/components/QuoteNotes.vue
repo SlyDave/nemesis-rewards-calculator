@@ -35,7 +35,7 @@ const hasLegacyBigBox = computed<boolean>(() =>
         />
         <p class="text-toned">
           <span class="font-semibold text-highlighted">When it arrives.</span>
-          {{ quote.waves }} Language editions other than English ship 6–7 months later.
+          {{ quote.waves }} {{ quote.otherLanguages }}
         </p>
       </li>
 
@@ -72,6 +72,22 @@ const hasLegacyBigBox = computed<boolean>(() =>
       </li>
 
       <li
+        v-if="quote.shippingTotal > 0"
+        class="flex items-start gap-3"
+      >
+        <UIcon
+          name="i-fa-shipping"
+          class="mt-0.5 size-4 shrink-0 text-warning"
+        />
+        <p class="text-toned">
+          <span class="font-semibold text-highlighted">Pledge shipping has gone up a little.</span>
+          The figures here are the campaign’s shipping table. Campaign Update #30 says the pledge
+          manager charges about €1–2 more for the basic pledges, and up to over €4 more for the
+          largest, as the euro has fallen against the US dollar.
+        </p>
+      </li>
+
+      <li
         v-if="quote.unpricedShipping.length > 0"
         class="flex items-start gap-3"
       >
@@ -81,8 +97,8 @@ const hasLegacyBigBox = computed<boolean>(() =>
         />
         <p class="text-toned">
           <span class="font-semibold text-highlighted">Add-on shipping is not final.</span>
-          The campaign publishes shipping for pledges only, and says shipping for add-ons “will be
-          calculated in pledge manager”.
+          The campaign published shipping for pledges only, and said shipping for add-ons “will be
+          calculated in pledge manager”, which now works it out at checkout.
           <template v-if="hasLegacyBigBox">
             It specifically says the Legacy Big Box will cost less to send than a Standard or
             Special Edition pledge, but more than a normal add-on.

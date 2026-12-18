@@ -25,6 +25,16 @@ export const CHANGELOG_URL =
 
 export const CHANGES: readonly ChangeDay[] = [
   {
+    date: '2026-12-18',
+    highlights: [
+      'Campaign Update #30’s three Nemesis Legacy T-shirts, €16 each, under the Hoodies switch, now called Hoodies & T-shirts.',
+      'Waves follow Update #30’s list: more Legacy add-ons ship in the first wave with the Core Box, and the other languages’ dates are Q2 and Q4 2028.',
+      'The pledge manager is open, with late pledges, and its pledge shipping runs a euro or few above the campaign’s table, which the site still uses.',
+      'Prices and bundles read again from Gamefound after Update #30. Nothing else has changed.',
+    ],
+    minor: 0,
+  },
+  {
     date: '2026-11-05',
     highlights: [
       'The campaign has ended. A banner below the style and currency choices says when, how much it raised, and how long the Endgame ran — in the selected style, with a glow on its frame.',

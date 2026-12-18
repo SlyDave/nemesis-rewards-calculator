@@ -111,6 +111,9 @@ export const REQUIREMENTS: readonly Requirement[] = [
   ...extra('legacy', 'bigbox', LEGACY_BIG_BOX_ID),
   ...extra('legacy', 'plush', 129734), // Space Bober Plushie
   ...extra('legacy', 'hoodie', 129735), // Space Bober Hoodie
+  // Three T-shirts, versions #1 to #3, added to the Merchandise with the pledge manager in
+  // campaign Update #30. They share the Hoodies switch, renamed "Hoodies & T-shirts".
+  ...extra('legacy', 'hoodie', 132373, 132374, 132375),
   // The Xyrian Collector, the Endgame add-on put on sale with campaign Update #20: "created
   // specifically for Infinity Mode", and in no pledge.
   ...extra('legacy', 'gameplay', 130479),
@@ -218,11 +221,50 @@ export const REPLACED_REQUIREMENTS: Readonly<Record<number, number>> = {
   125556: LEGACY_BIG_BOX_ID, // Pledge-only listing -> standalone add-on from Update #16
 }
 
-/**
- * The Legacy Core Box, with miniatures and with standees. It is the one part of Legacy that
- * goes out in the first of the campaign's two shipments, with the older games (quote.ts).
- */
+/** The Legacy Core Box, with miniatures and with standees. */
 export const LEGACY_CORE_BOXES: ReadonlySet<number> = new Set([120365, 125533])
+
+/**
+ * Which of the campaign's two shipments each Legacy item goes out in, as campaign Update #30
+ * lists them, item by item. Everything of the older games goes in the first. A test holds
+ * that every Legacy item in the catalogue is in exactly one of these.
+ */
+export const LEGACY_FIRST_WAVE: ReadonlySet<number> = new Set([
+  ...LEGACY_CORE_BOXES,
+  127879, // Infinity Mode
+  125536, // Recharge Pack
+  125605, // ADDITIONAL Recharge Pack for FREE
+  125547, // Crew Logs
+  128018, // SAM, the add-on and the returning backer's gift
+  130479, // Xyrian Collector
+  125548, // Terrain Pack
+  125550, // Acrylic Pack (Core Box)
+  125555, // Playmats Set
+  128436, // Sleeves (Core Box + Stretch Goals)
+  128437, // Sleeves (… + Add-ons)
+  129736, // Metal Malfunction Markers
+])
+
+export const LEGACY_SECOND_WAVE: ReadonlySet<number> = new Set([
+  125532, // Stretch Goals, miniatures
+  125534, // Stretch Goals, standees
+  125546, // Zenith of Ruin
+  125537, // Zenith of Ruin Recharge Pack
+  125545, // Evolved Void Seeders
+  125551, // Acrylic Pack (Stretch Goals)
+  125552, // Acrylic Pack (Add-ons)
+  125540, // Artbook
+  125549, // Alternative Character Sculpts
+  125553, // New Kings
+  125554, // New Cats
+  LEGACY_BIG_BOX_ID,
+  125556, // BIG BOX, the Vengeance pledge's
+  129734, // Space Bober Plushie
+  129735, // Space Bober Hoodie
+  132373, // T-shirt, version #1
+  132374, // T-shirt, version #2
+  132375, // T-shirt, version #3
+])
 
 const requirementsById: ReadonlyMap<number, Requirement> = new Map(
   REQUIREMENTS.map((requirement) => [requirement.id, requirement]),

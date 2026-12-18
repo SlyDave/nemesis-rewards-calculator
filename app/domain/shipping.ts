@@ -174,32 +174,73 @@ export const shippingFloorOf = (
 /** Whether a set is one of the pledges the shipping table names. */
 export const hasShippingTier = (productId: number): boolean => productId in TIERS
 
+/** The English edition's two shipments, by campaign Update #30's timeline. */
 export const WAVE_ONE = 'Q4 2027'
 export const WAVE_TWO = 'Q3 2028'
+/** The same two shipments for the other language editions. */
+export const WAVE_ONE_OTHER_LANGUAGES = 'Q2 2028'
+export const WAVE_TWO_OTHER_LANGUAGES = 'Q4 2028'
+
+/** What an order has in each of the two shipments, as the wording below needs it. */
+export interface WaveContent {
+  /** Anything of the older games, all of which go in the 1st. */
+  readonly older: boolean
+  /** The Legacy Core Box, in the 1st; its pledge's stretch goals go in the 2nd. */
+  readonly legacyCore: boolean
+  readonly legacyStretchGoals: boolean
+  /** Legacy items besides the pledge's own, in the 1st wave and in the 2nd. */
+  readonly earlyAddOns: boolean
+  readonly lateAddOns: boolean
+}
+
+const joinWithAnd = (parts: readonly string[]): string =>
+  parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1) ?? ''}`
+
+const capitalise = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** Whether an order has anything in the 1st wave and anything in the 2nd. */
+export const wavesOf = (
+  content: WaveContent,
+): { readonly first: boolean; readonly second: boolean } => ({
+  first: content.older || content.legacyCore || content.earlyAddOns,
+  second: content.legacyStretchGoals || content.lateAddOns,
+})
 
 /** When things arrive, which depends on what is ordered as well as on the mode chosen. */
-export const describeWaves = (
-  mode: ShippingMode,
-  content: {
-    /** Anything of Legacy's at all: its pledge, or only add-ons for it. */
-    readonly legacy: boolean
-    /** The Legacy pledge itself, whose Core Box goes out ahead of the rest of it. */
-    readonly legacyCore: boolean
-    readonly older: boolean
-  },
-): string => {
-  if (!content.legacy) {
+export const describeWaves = (mode: ShippingMode, content: WaveContent): string => {
+  const waves = wavesOf(content)
+  if (!waves.second) {
     return `Everything ships together in the 1st wave (${WAVE_ONE}).`
   }
-  // Legacy add-ons with nothing to go ahead of them are a single shipment whatever the mode.
-  if (mode === 'single' || (!content.legacyCore && !content.older)) {
+  // Single waits for the 2nd, and an order with nothing to go ahead is one shipment anyway.
+  if (mode === 'single' || !waves.first) {
     return `Everything ships together in the 2nd wave (${WAVE_TWO}).`
   }
-  if (!content.legacyCore) {
-    return `The older games ship in the 1st wave (${WAVE_ONE}); the Legacy add-ons follow in the 2nd (${WAVE_TWO}).`
+  const addOnsSplit = content.earlyAddOns && content.lateAddOns
+  const first = [
+    ...(content.older ? ['the older games'] : []),
+    ...(content.legacyCore ? ['the Legacy Core Box'] : []),
+    ...(content.earlyAddOns
+      ? [addOnsSplit ? 'some of the Legacy add-ons' : 'the Legacy add-ons']
+      : []),
+  ]
+  const lateAddOns = content.legacyStretchGoals ? 'add-ons' : 'the Legacy add-ons'
+  const second = [
+    ...(content.legacyStretchGoals ? ['the Legacy stretch goals'] : []),
+    ...(content.lateAddOns ? [addOnsSplit ? 'the other Legacy add-ons' : lateAddOns] : []),
+  ]
+  const ships = first.length === 1 && content.legacyCore ? 'ships' : 'ship'
+  return `${capitalise(joinWithAnd(first))} ${ships} in the 1st wave (${WAVE_ONE}); ${joinWithAnd(second)} follow in the 2nd (${WAVE_TWO}).`
+}
+
+/** When the same order would arrive in a language other than English. */
+export const describeOtherLanguages = (mode: ShippingMode, content: WaveContent): string => {
+  const waves = wavesOf(content)
+  if (!waves.second) {
+    return `Language editions other than English ship in ${WAVE_ONE_OTHER_LANGUAGES}.`
   }
-  const first = content.older
-    ? 'The older games and the Legacy Core Box ship'
-    : 'The Legacy Core Box ships'
-  return `${first} in the 1st wave (${WAVE_ONE}); the Legacy stretch goals and add-ons follow in the 2nd (${WAVE_TWO}).`
+  if (mode === 'single' || !waves.first) {
+    return `Language editions other than English ship in ${WAVE_TWO_OTHER_LANGUAGES}.`
+  }
+  return `Language editions other than English ship in ${WAVE_ONE_OTHER_LANGUAGES} and ${WAVE_TWO_OTHER_LANGUAGES}.`
 }

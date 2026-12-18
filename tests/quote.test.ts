@@ -14,6 +14,8 @@ const FOUR_CORE = 125606
 const OG_PLEDGE = 125507
 const PROMO_BUNDLE = 125513
 const SAM = 128018
+const ARTBOOK = 125540
+const TERRAIN_PACK = 125548
 const XYRIAN_COLLECTOR = 130479
 const SLEEVES_WITH_ADDONS = 128437
 const LEGACY_CORE_BOX = 120365
@@ -189,10 +191,28 @@ describe('shipping', () => {
     expect(quote.waves).not.toContain('2nd')
   })
 
-  test('sends the Legacy Core Box ahead of the rest of Legacy', () => {
+  // Campaign Update #30 lists, item by item, which Legacy items go out in which wave.
+  test('sends the Legacy Core Box ahead of its stretch goals', () => {
     const quote = buildQuote(preferencesWith({ ...itemsOnly, lines: ['legacy', 'lockdown'] }))
     expect(quote.waves).toBe(
-      'The older games and the Legacy Core Box ship in the 1st wave (Q4 2027); the Legacy stretch goals and add-ons follow in the 2nd (Q3 2028).',
+      'The older games and the Legacy Core Box ship in the 1st wave (Q4 2027); the Legacy stretch goals follow in the 2nd (Q3 2028).',
+    )
+    expect(buildQuote(preferencesWith(itemsOnly)).waves).toBe(
+      'The Legacy Core Box ships in the 1st wave (Q4 2027); the Legacy stretch goals follow in the 2nd (Q3 2028).',
+    )
+  })
+
+  test('sends some Legacy add-ons with the Core Box and the rest with the stretch goals', () => {
+    const quote = buildQuote(
+      preferencesWith({ ...itemsOnly, overrides: { [TERRAIN_PACK]: true, [ARTBOOK]: true } }),
+    )
+    expect(cart(quote)).toEqual([SPECIAL, ARTBOOK, TERRAIN_PACK])
+    expect(quote.waves).toBe(
+      'The Legacy Core Box and some of the Legacy add-ons ship in the 1st wave (Q4 2027); the Legacy stretch goals and the other Legacy add-ons follow in the 2nd (Q3 2028).',
+    )
+    const lateOnly = buildQuote(preferencesWith({ ...itemsOnly, overrides: { [ARTBOOK]: true } }))
+    expect(lateOnly.waves).toBe(
+      'The Legacy Core Box ships in the 1st wave (Q4 2027); the Legacy stretch goals and add-ons follow in the 2nd (Q3 2028).',
     )
   })
 
@@ -207,12 +227,24 @@ describe('shipping', () => {
     )
   })
 
-  test('sends Legacy add-ons bought on their own in the second wave', () => {
-    const quote = buildQuote(
-      preferencesWith({ ...itemsOnly, lines: [], overrides: { [SAM]: true } }),
+  test('sends a Legacy add-on bought on its own in the wave Update #30 gives it', () => {
+    const alone = (id: number): Quote =>
+      buildQuote(preferencesWith({ ...itemsOnly, lines: [], overrides: { [id]: true } }))
+    expect(cart(alone(SAM))).toEqual([SAM])
+    expect(alone(SAM).waves).toBe('Everything ships together in the 1st wave (Q4 2027).')
+    expect(alone(ARTBOOK).waves).toBe('Everything ships together in the 2nd wave (Q3 2028).')
+  })
+
+  test('says when the other language editions ship, by the waves the order has', () => {
+    const languages = (order: Parameters<typeof preferencesWith>[0]): string =>
+      buildQuote(preferencesWith({ ...itemsOnly, ...order })).otherLanguages
+    expect(languages({ lines: ['lockdown'] })).toBe(
+      'Language editions other than English ship in Q2 2028.',
     )
-    expect(cart(quote)).toEqual([SAM])
-    expect(quote.waves).toBe('Everything ships together in the 2nd wave (Q3 2028).')
+    expect(languages({})).toBe('Language editions other than English ship in Q2 2028 and Q4 2028.')
+    expect(languages({ shipping: 'single' })).toBe(
+      'Language editions other than English ship in Q4 2028.',
+    )
   })
 })
 
@@ -229,8 +261,8 @@ describe('split shipping', () => {
   })
 
   test('is not one for the older games alone, which all go out together', () => {
-    // Every extra but the expansions, whose Evolved Void Seeders are a Legacy add-on, and the
-    // Metal Markers, which are Legacy's alone: either would go in the second shipment.
+    // Every extra but the expansions, whose Evolved Void Seeders are a Legacy add-on of the
+    // second shipment, and the Metal Markers, which are Legacy's alone.
     const order = {
       ...itemsOnly,
       lines: ['og', 'lockdown', 'retaliation'],
@@ -251,12 +283,23 @@ describe('split shipping', () => {
     expect(quote.shipping).toBe('split')
   })
 
-  test('is not one for Legacy add-ons alone, which all go out in the second shipment', () => {
-    const quote = buildQuote(preferencesWith({ lines: [], overrides: { [SAM]: true } }))
-    expect(cart(quote)).toEqual([SAM])
-    expect(quote.canSplit).toBe(false)
-    expect(quote.shipping).toBe('single')
-    expect(quote.waves).toBe('Everything ships together in the 2nd wave (Q3 2028).')
+  test('is not one for Legacy add-ons all of one wave', () => {
+    for (const id of [SAM, ARTBOOK]) {
+      const quote = buildQuote(preferencesWith({ lines: [], overrides: { [id]: true } }))
+      expect(cart(quote)).toEqual([id])
+      expect(quote.canSplit).toBe(false)
+      expect(quote.shipping).toBe('single')
+    }
+  })
+
+  test('is one for Legacy add-ons of both waves', () => {
+    const quote = buildQuote(
+      preferencesWith({ lines: [], overrides: { [SAM]: true, [ARTBOOK]: true } }),
+    )
+    expect(quote.canSplit).toBe(true)
+    expect(quote.waves).toBe(
+      'Some of the Legacy add-ons ship in the 1st wave (Q4 2027); the other Legacy add-ons follow in the 2nd (Q3 2028).',
+    )
   })
 
   test('is not one for an empty order', () => {

@@ -6,6 +6,7 @@ import {
   CAMPAIGN_URL,
   ENDGAME_DURATION,
   ENDGAME_STARTED_AT,
+  PLEDGE_MANAGER_OPENED_AT,
   formatCampaignFunds,
   formatEndgameDuration,
 } from '~/domain/campaign'
@@ -26,6 +27,7 @@ const endgameStartedAt = TIME.format(new Date(ENDGAME_STARTED_AT))
 const raised = formatCampaignFunds(CAMPAIGN_FUNDS_EUR)
 const backers = CAMPAIGN_BACKERS.toLocaleString('en-GB')
 const lasted = formatEndgameDuration(ENDGAME_DURATION)
+const pledgeManagerOpenedOn = DAY.format(new Date(PLEDGE_MANAGER_OPENED_AT))
 </script>
 
 <template>
@@ -41,7 +43,8 @@ const lasted = formatEndgameDuration(ENDGAME_DURATION)
         The Nemesis Legacy campaign ended on {{ endedOn }} at {{ endedAt }} UTC, when the Endgame’s
         ten-minute countdown ran out. {{ backers }} backers raised {{ raised }}. The Endgame itself
         ran for {{ lasted }}, from the main campaign’s close at {{ endgameStartedAt }} UTC on
-        {{ endgameStartedOn }}. Further details are on
+        {{ endgameStartedOn }}. The pledge manager opened on {{ pledgeManagerOpenedOn }}, and with
+        it late pledges, for the same rewards. Further details are on
         <ULink
           :to="CAMPAIGN_URL"
           target="_blank"

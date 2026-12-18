@@ -8,6 +8,7 @@ import {
   CAMPAIGN_URL,
   ENDGAME_DURATION,
   ENDGAME_STARTED_AT,
+  PLEDGE_MANAGER_OPENED_AT,
   durationBetween,
   formatCampaignFunds,
   formatEndgameDuration,
@@ -34,5 +35,11 @@ describe('the ended campaign', () => {
     expect(CAMPAIGN_FUNDS_EUR).toBe(13_229_316.31)
     expect(formatCampaignFunds(CAMPAIGN_FUNDS_EUR)).toBe('€13,229,316.31')
     expect(CAMPAIGN_URL).toBe('https://gamefound.com/en/projects/awaken-realms/nemesis-legacy')
+  })
+
+  // Campaign Update #30, on 17 December, announced it; Gamefound's page had changed the day before.
+  test('opened its pledge manager, and late pledges, after the close', () => {
+    expect(Date.parse(PLEDGE_MANAGER_OPENED_AT)).toBeGreaterThan(Date.parse(CAMPAIGN_ENDED_AT))
+    expect(PLEDGE_MANAGER_OPENED_AT.slice(0, 10)).toBe('2026-12-16')
   })
 })

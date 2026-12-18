@@ -47,17 +47,20 @@ takes about a millisecond, so it simply runs again on every change.
 The tests check it against a brute-force search over random combinations of the switches.
 
 Combinations are ranked on the price of the rewards. Shipping is added afterwards and is not
-part of the ranking, because the campaign only publishes shipping for pledges — add-on
+part of the ranking, because the campaign only published shipping for pledges — add-on
 shipping “will be calculated in pledge manager” — so counting it would wrongly favour buying
 everything separately.
 
 ### What the numbers are
 
 - **Prices and bundle contents** are Gamefound's, captured on the date shown in the site's
-  footer. The campaign has ended; see below for refreshing them if Gamefound restates something.
+  footer. The campaign has ended and its pledge manager, with late pledges, opened on 16
+  December 2026; see below for refreshing them if Gamefound restates something.
 - **Shipping** is the campaign's shipping table, typed out from the image it is published as.
-  Split shipping is only offered for an order with something in each of the campaign's two
-  shipments; one that all goes out together is priced as single. One pledge of campaign
+  Campaign Update #30 says the pledge manager charges a little more for pledges, which the page
+  notes; no new table has been published. Split shipping is only offered for an order with
+  something in each of the two shipments, by Update #30's list of which Legacy items go in
+  which; one that all goes out together is priced as single. One pledge of campaign
   Update #15, the Vengeance pledge with BIG BOX, is not in the table: it is counted at the least
   its shipping can be, that of the Vengeance pledge it holds the whole of, and the page says so.
 - **VAT** is charged on rewards and shipping at the destination's standard rate, for the

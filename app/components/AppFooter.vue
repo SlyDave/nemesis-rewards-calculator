@@ -22,7 +22,7 @@ const capturedAt = new Intl.DateTimeFormat('en-GB', {
         >Nemesis Legacy rewards page on Gamefound</ULink
       >
       on {{ capturedAt }} UTC; shipping is from the campaign’s shipping table. The campaign has
-      ended; Gamefound’s checkout is always the final word.
+      ended and its pledge manager is open; Gamefound’s checkout is always the final word.
     </p>
     <p>
       An unofficial fan-made tool. Not affiliated with, or endorsed by, Awaken Realms or Gamefound.

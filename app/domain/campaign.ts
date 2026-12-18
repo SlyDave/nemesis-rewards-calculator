@@ -22,6 +22,13 @@ export const CAMPAIGN_FUNDS_EUR = 13_229_316.31
 /** How many backers Gamefound counted at that close. */
 export const CAMPAIGN_BACKERS = 34_789
 
+/**
+ * When the pledge manager opened, and late pledges with it: Gamefound's `projectPhaseChangedAt`
+ * when its page went to phase 40, open for orders again. Campaign Update #30 announced it the
+ * next day, 17 December.
+ */
+export const PLEDGE_MANAGER_OPENED_AT = '2026-12-16T12:05:40.65Z'
+
 const MILLIS_PER_MINUTE = 60_000
 const MINUTES_PER_HOUR = 60
 const HOURS_PER_DAY = 24

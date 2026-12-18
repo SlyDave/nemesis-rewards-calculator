@@ -1,17 +1,24 @@
 import { buyableProducts, getProduct, leavesOf } from './catalog'
-import { LEGACY_CORE_BOXES, findRequirement, lineOf, providedBy } from './classification'
+import { LEGACY_FIRST_WAVE, findRequirement, lineOf, providedBy } from './classification'
 import { destinationFor } from './destinations'
 import { isGift, priceFor } from './gift'
 import { msrpOf } from './msrp'
 import { EXTRAS } from './preferences'
 import { wantedRequirements } from './selection'
-import { SINGLE_SHIPPING_ONLY, describeWaves, shippingFloorOf, shippingOf } from './shipping'
+import {
+  SINGLE_SHIPPING_ONLY,
+  describeOtherLanguages,
+  describeWaves,
+  shippingFloorOf,
+  shippingOf,
+  wavesOf,
+} from './shipping'
 import { solve } from './solver'
 
 import type { Product } from './catalog'
 import type { Destination } from './destinations'
 import type { ItemMsrp } from './msrp'
-import type { ShippingFloor } from './shipping'
+import type { ShippingFloor, WaveContent } from './shipping'
 import type { Offer } from './solver'
 import type { Cents, Finish, GameLine, Preferences, ShippingMode, Tag } from './types'
 
@@ -83,7 +90,10 @@ export interface Quote {
   readonly canSplit: boolean
   /** The mode the order is priced in: the one chosen, or single where it cannot be split. */
   readonly shipping: ShippingMode
+  /** When it arrives, in English. */
   readonly waves: string
+  /** When it would arrive in another language. */
+  readonly otherLanguages: string
   readonly destination: Destination
   /** The rate applied, in percent: zero when tax is switched off. */
   readonly taxRate: number
@@ -188,16 +198,39 @@ const tagOf = (leaf: Product): Tag | undefined =>
     .find((tag) => tag !== undefined)
 
 /**
- * Which of the campaign's two shipments a single item goes out in. By its FAQ and its shipping
- * graphic, the first takes everything from the older games and the Legacy Core Box; the
- * second, the rest of Legacy: its stretch goals and its add-ons.
+ * Which of the campaign's two shipments a single item goes out in. The first takes everything
+ * from the older games and the Legacy items campaign Update #30 lists for it; the second, the
+ * rest of Legacy (classification.ts).
  */
 const waveOf = (leaf: Product): 1 | 2 =>
-  lineOf(leaf.id) === 'legacy' && !LEGACY_CORE_BOXES.has(leaf.id) ? 2 : 1
+  lineOf(leaf.id) === 'legacy' && !LEGACY_FIRST_WAVE.has(leaf.id) ? 2 : 1
 
-/** Whether a single item is part of the Legacy pledge, rather than an add-on for it. */
-const isLegacyCore = (leaf: Product): boolean =>
-  lineOf(leaf.id) === 'legacy' && tagOf(leaf) === 'core'
+/**
+ * Whether an item is the pledge's own, rather than an add-on: a core box, its stretch goals,
+ * Infinity Mode, or an item every pledge holds — when it came in a pledge, not bought alone.
+ */
+const isPledgeOwn = (leaf: Product, inPledge: boolean): boolean =>
+  tagOf(leaf) === 'core' ||
+  (inPledge && providedBy(leaf.id).some((id) => findRequirement(id)?.withPledge === true))
+
+/** What an order has of Legacy in each shipment, and whether it has anything of the rest. */
+const waveContentOf = (lines: readonly CartLine[]): WaveContent => {
+  const items = lines.flatMap((line) =>
+    line.contents.map((content) => ({
+      legacy: lineOf(content.product.id) === 'legacy',
+      wave: waveOf(content.product),
+      own: isPledgeOwn(content.product, line.isPledge),
+    })),
+  )
+  const legacy = items.filter((item) => item.legacy)
+  return {
+    older: items.some((item) => !item.legacy),
+    legacyCore: legacy.some((item) => item.own && item.wave === 1),
+    legacyStretchGoals: legacy.some((item) => item.own && item.wave === 2),
+    earlyAddOns: legacy.some((item) => !item.own && item.wave === 1),
+    lateAddOns: legacy.some((item) => !item.own && item.wave === 2),
+  }
+}
 
 /**
  * The game a product is listed under: the first one it has anything of, so the four-game
@@ -288,8 +321,8 @@ const priceOrder = (preferences: Preferences): Quote => {
   const contents = lines.flatMap((line) => line.contents)
   const msrp = contents.map((content) => msrpOf(content.product))
   const msrpTotal = sum(msrp.map((item) => item.amount))
-  const games = new Set(contents.map((content) => lineOf(content.product.id)))
-  const shipments = new Set(contents.map((content) => waveOf(content.product)))
+  const waveContent = waveContentOf(lines)
+  const shipments = wavesOf(waveContent)
   const singleOnly = lines.find((line) => SINGLE_SHIPPING_ONLY.has(line.product.id))?.product
   const unpriced = lines.filter((line) => line.shipping === null)
 
@@ -307,13 +340,10 @@ const priceOrder = (preferences: Preferences): Quote => {
     unpricedShipping: unpriced.filter((line) => !line.isPledge).map((line) => line.product),
     unpricedPledges: unpriced.filter((line) => line.isPledge).map((line) => line.product),
     singleOnly: singleOnly ?? null,
-    canSplit: shipments.has(1) && shipments.has(2) && singleOnly === undefined,
+    canSplit: shipments.first && shipments.second && singleOnly === undefined,
     shipping: preferences.shipping,
-    waves: describeWaves(preferences.shipping, {
-      legacy: games.has('legacy'),
-      legacyCore: contents.some((content) => isLegacyCore(content.product)),
-      older: games.has('og') || games.has('lockdown') || games.has('retaliation'),
-    }),
+    waves: describeWaves(preferences.shipping, waveContent),
+    otherLanguages: describeOtherLanguages(preferences.shipping, waveContent),
     destination,
     taxRate,
     rewardsTax,
@@ -330,7 +360,7 @@ const priceOrder = (preferences: Preferences): Quote => {
  * The best combination for a set of preferences, and what it comes to.
  *
  * Split shipping is only a choice where there is something to split. An order that all goes
- * out in one shipment — the older games alone, or Legacy add-ons alone — is priced and
+ * out in one shipment — the older games alone, or Legacy add-ons all of one wave — is priced and
  * described as single shipping, whichever was asked for. The preference itself is left as
  * it is, so that it applies again as soon as the order has two parts.
  */

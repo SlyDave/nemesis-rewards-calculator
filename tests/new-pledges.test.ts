@@ -21,6 +21,9 @@ const SAM = 128018
 const XYRIAN_COLLECTOR = 130479
 const RETALIATION_SYNTHETIC = 128009
 const FOUR_CORE = 125606
+// Campaign Update #30's three T-shirts, under the Hoodies & T-shirts switch and in no pledge.
+const T_SHIRTS = [132373, 132374, 132375] as const
+const NO_T_SHIRTS = Object.fromEntries(T_SHIRTS.map((id) => [id, false]))
 
 const cart = (quote: Quote): readonly number[] => quote.lines.map((line) => line.product.id)
 
@@ -44,14 +47,14 @@ const LEGACY_EXTRAS = [
 
 // Campaign Update #15 added three pledges and six add-ons.
 describe('the Vengeance pledge', () => {
-  test('is everything Legacy sells, but the Big Box, the SAM Robot Pack and the Endgame add-on', () => {
+  test('is everything Legacy sells, but the Big Box, the SAM Robot Pack, the Endgame add-on and the T-shirts', () => {
     const quote = buildQuote(
       preferencesWith({
         ...plain,
         lines: ['legacy'],
         extras: [...LEGACY_EXTRAS],
-        // The robot is not in it, nor the Xyrian Collector, which came after it.
-        overrides: { [SAM]: false, [XYRIAN_COLLECTOR]: false },
+        // The robot is not in it, nor the Xyrian Collector or the T-shirts, which came after it.
+        overrides: { [SAM]: false, [XYRIAN_COLLECTOR]: false, ...NO_T_SHIRTS },
       }),
     )
     expect(cart(quote)).toEqual([VENGEANCE])
@@ -128,8 +131,9 @@ describe('the Legacy Big Box', () => {
       125268,
       125246,
       125235,
+      ...T_SHIRTS,
     ])
-    expect(quote.itemsTotal).toBe(167400 + 800)
+    expect(quote.itemsTotal).toBe(167400 + 800 + 3 * 1600)
   })
 })
 
@@ -161,10 +165,16 @@ describe('the Ultimate Pledge', () => {
         extras: ALL_EXTRAS.filter((tag) => tag !== 'bigbox'),
       }),
     )
-    // It leaves out the robot, the Endgame's Xyrian Collector and Retaliation's synthetic
-    // cards; nothing else is needed.
-    expect(cart(quote)).toEqual([ULTIMATE, SAM, XYRIAN_COLLECTOR, RETALIATION_SYNTHETIC])
-    expect(quote.itemsTotal).toBe(135000 + 800 + 800 + 2000)
+    // It leaves out the robot, the Endgame's Xyrian Collector, Retaliation's synthetic cards
+    // and the T-shirts of the pledge manager; nothing else is needed.
+    expect(cart(quote)).toEqual([
+      ULTIMATE,
+      SAM,
+      XYRIAN_COLLECTOR,
+      RETALIATION_SYNTHETIC,
+      ...T_SHIRTS,
+    ])
+    expect(quote.itemsTotal).toBe(135000 + 800 + 800 + 2000 + 3 * 1600)
   })
 })
 
@@ -180,7 +190,12 @@ describe('the shipping of the new pledges', () => {
     ...plain,
     lines: ALL_LINES,
     extras: everythingButBigBoxes,
-    overrides: { [SAM]: false, [XYRIAN_COLLECTOR]: false, [RETALIATION_SYNTHETIC]: false },
+    overrides: {
+      [SAM]: false,
+      [XYRIAN_COLLECTOR]: false,
+      [RETALIATION_SYNTHETIC]: false,
+      ...NO_T_SHIRTS,
+    },
   }
 
   // "ULTIMATE PLEDGE … EU €145 … UK €145" under single shipping; €165 under split.

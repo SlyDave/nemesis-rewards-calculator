@@ -10,6 +10,35 @@ Each date links to that day's commits.
 The "What's New?" list on the site is the short version of this file, with only what a visitor
 would notice. It is kept in [`app/domain/changes.ts`](app/domain/changes.ts).
 
+## [2026-12-18]
+
+### Added
+
+- Campaign Update #30’s three Nemesis Legacy T-shirts, €16 each, new in the Merchandise with the
+  pledge manager. They sit under the Hoodies switch, renamed “Hoodies & T-shirts”; share links
+  are unchanged.
+- “Good to know” says, wherever pledge shipping is counted, that the figures are the campaign’s
+  shipping table, and that Update #30 puts the pledge manager’s about €1–2 higher for the basic
+  pledges and over €4 higher for the largest. No new table has been published.
+
+### Changed
+
+- Which Legacy items ship in which wave follows Update #30’s item-by-item list. The first wave
+  now holds the Infinity Mode, Recharge Packs, Crew Logs, SAM, Xyrian Collector, Terrain Pack,
+  Core Box Acrylic Pack, Playmats, Sleeves and Metal Markers as well as the Core Box. So a Legacy
+  add-on bought alone can be in either wave, split shipping is offered for Legacy add-ons of
+  both waves, and the wave line names what goes in each.
+- The other language editions’ dates are Update #30’s quarters, Q2 2028 for the first wave and
+  Q4 2028 for the second, in place of “6–7 months later”.
+- The ended-campaign banner and the footer say the pledge manager opened on 16 December 2026,
+  and late pledges with it. The total’s add-on shipping warning and “Add-on shipping is not
+  final” say it now works add-on shipping out at checkout.
+- The catalogue was captured again after Update #30. Apart from the three T-shirts, no product,
+  price, bundle, picture, option or finish changed, inside the pledges or out. The exchange
+  rates the site falls back on are those of 18 December.
+- `CONTEXT.md` records Update #30, the new wave rule, the renamed switch and the reference
+  results that changed with the T-shirts.
+
 ## [2026-11-05]
 
 ### Added
@@ -537,6 +566,7 @@ The first release.
   where it used to fail.
 - A capture may only contain Gamefound addresses.
 
+[2026-12-18]: https://github.com/SlyDave/nemesis-rewards-calculator/commits/main/?since=2026-12-18&until=2026-12-18
 [2026-11-05]: https://github.com/SlyDave/nemesis-rewards-calculator/commits/main/?since=2026-11-05&until=2026-11-05
 [2026-11-04]: https://github.com/SlyDave/nemesis-rewards-calculator/commits/main/?since=2026-11-04&until=2026-11-04
 [2026-11-03]: https://github.com/SlyDave/nemesis-rewards-calculator/commits/main/?since=2026-11-03&until=2026-11-03

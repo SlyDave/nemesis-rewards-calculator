@@ -56,7 +56,7 @@ export const EXTRAS: readonly {
   { tag: 'bigbox', label: 'BIG BOX(es)', icon: 'i-fa-bigbox' },
   { tag: 'sculpts', label: 'Alternative Sculpts', icon: 'i-fa-sculpts' },
   { tag: 'cats', label: 'Cats', icon: 'i-fa-cats' },
-  { tag: 'hoodie', label: 'Hoodies', icon: 'i-fa-hoodie' },
+  { tag: 'hoodie', label: 'Hoodies & T-shirts', icon: 'i-fa-hoodie' },
   { tag: 'dicetray', label: 'Dice Tray', icon: 'i-fa-dicetray' },
   { tag: 'plush', label: 'Plushes', icon: 'i-fa-plush' },
 ]
